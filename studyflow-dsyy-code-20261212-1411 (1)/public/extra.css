@@ -1,0 +1,40 @@
+.extra-tools{margin-top:18px}.lesson-tracker{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.lesson-group{background:#17263a;border:1px solid #2b3c52;border-radius:13px;padding:13px}.lesson-group h4{margin:0 0 9px;color:var(--mint);font-size:13px}.lesson-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid #ffffff10;font-size:11px}.lesson-row select{width:auto;min-width:125px;padding:7px;font-size:10px}.tool-label{display:grid;gap:7px;color:#cbd7e6;font-size:11px;margin:12px 0}.ai-output{white-space:pre-wrap;overflow-wrap:anywhere;direction:rtl;background:#0d1726;border:1px solid #31435a;border-radius:13px;padding:16px;color:#eaf3fb;font:12px/2 Alexandria,Arial,sans-serif;margin-top:12px;max-height:520px;overflow:auto}.history-list{display:grid;gap:7px;margin-top:13px}.history-item{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #2b3c52;border-radius:10px;background:#17263a;font-size:11px}.history-item small{color:var(--muted)}textarea{width:100%;resize:vertical;border:1px solid #31435a;background:#0d1726;color:var(--text);padding:12px;border-radius:10px;font:inherit;font-size:12px;line-height:1.8}.account-tools [hidden]{display:none!important}@media(max-width:800px){.lesson-tracker{grid-template-columns:1fr}.account-tools{gap:5px}.account-tools #accountArea{gap:5px}.account-tools .local-tag{display:none}}.quiz-output{white-space:normal}
+.quiz-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #38383f}
+.quiz-head strong{color:#fff;font-size:15px}
+.quiz-head span{color:#ff6268;font-size:11px}
+.quiz-question{border:1px solid #38383f;border-radius:12px;padding:12px;margin:12px 0;min-width:0}
+.quiz-question legend{padding:0 6px;color:#fff;font-weight:700;font-size:13px;line-height:1.8}
+.quiz-option{display:flex;align-items:center;gap:9px;padding:9px 10px;margin:6px 0;border:1px solid #303036;border-radius:9px;background:#17171b;cursor:pointer;color:#e7e7eb}
+.quiz-option input{accent-color:#ff3038}
+.quiz-feedback{padding:11px;margin-top:9px;border:1px solid #38383f;border-radius:9px;background:#17171b}
+.quiz-feedback b{color:#ff777c}
+.quiz-feedback p{margin:5px 0;color:#fff}
+.quiz-feedback small{color:#b8b8c0}
+@media print{.extra-tools{display:none!important}}
+
+/* Pomodoro and task manager */
+section:has(#makeQuiz),section:has(#askCoach){display:none!important}
+.pomodoro-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:18px}
+.pomodoro-clock,.pomodoro-settings{background:#151a24;border:1px solid #343b49;border-radius:16px;padding:22px}
+.pomodoro-clock{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px}
+.timer-mode{color:#ff777c;font-size:14px;font-weight:700}
+.timer-display{font-size:clamp(58px,10vw,92px);font-weight:800;direction:ltr;letter-spacing:2px;line-height:1.25;margin:12px 0;color:#fff;font-variant-numeric:tabular-nums}
+.timer-cycle{font-size:12px;color:var(--muted);margin-bottom:18px}
+.timer-actions{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.timer-actions .running{background:#633039;color:#fff}
+.pomodoro-settings h3{margin:0 0 14px;font-size:16px}
+.pomodoro-settings label,.task-form label{display:grid;gap:7px;color:#cbd7e6;font-size:11px;margin:10px 0}
+.pomodoro-settings input,.task-form input,.task-form select{width:100%;min-width:0}
+.task-form{display:grid;gap:8px;margin:14px 0 18px}
+.task-filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.task-filters .active{border-color:#ff6268;color:#ff777c;background:#301519}
+.task-list{display:grid;gap:8px}
+.daily-task{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid #303947;border-radius:12px;background:#151a24}
+.daily-task label{display:flex;align-items:center;gap:10px;min-width:0;flex:1;cursor:pointer}
+.daily-task label>input{width:17px;height:17px;accent-color:#ff6268;flex:none}
+.daily-task label span{display:grid;gap:4px;min-width:0}
+.daily-task label b{font-size:12px;overflow-wrap:anywhere}
+.daily-task label small{font-size:10px;color:var(--muted)}
+.daily-task.done label b{text-decoration:line-through;color:#8c929e}
+#productivityCards{margin-top:16px}
+@media(max-width:700px){.pomodoro-layout{grid-template-columns:1fr}.pomodoro-clock{min-height:250px}.timer-display{font-size:64px}}

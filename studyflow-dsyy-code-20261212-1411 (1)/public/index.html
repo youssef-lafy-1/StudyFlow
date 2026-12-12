@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b"><link rel="icon" type="image/webp" href="/kova-logo.webp"><title>StudyFlow — خطتك للمذاكرة والإنتاجية</title>
+<link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/extra.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#" aria-label="StudyFlow - الصفحة الرئيسية"><img src="/kova-logo.webp" alt="شعار KOVA EJ-KOSEN" class="brand-logo"><span>StudyFlow<small>خطتك.. على مقاس وقتك</small></span></a><div class="account-tools"><span id="syncStatus" class="local-tag">بيانات محلية</span><a id="authPrompt" class="btn outline" href="/login">تسجيل الدخول / إنشاء حساب</a><div id="accountArea" hidden><span id="accountEmail"></span><button id="signOut" class="btn outline">تسجيل الخروج</button></div></div></header>
+<main class="wrap">
+<section class="hero"><div><p class="eyebrow">STUDY & PRODUCTIVITY PLANNER</p><h1>حوّل التراكم<br><em>إلى خطة واضحة.</em></h1><p class="sub">أدخل موادك والدروس المتأخرة ووقتك المتاح. StudyFlow يحلل حجم التراكم ويرتب أولوياتك ويبني لك خطة واقعية.</p></div><div class="hero-art"><div class="orbit o1"></div><div class="orbit o2"></div><div class="book">✦</div><div class="float f1">✓ درس مكتمل</div><div class="float f2">◷ وقتك محسوب</div></div></section>
+<section class="stats" id="stats"><article><span>إجمالي الدروس المتراكمة</span><strong id="totalLessons">0</strong><small>درس</small></article><article><span>عدد المواد</span><strong id="subjectCount">0</strong><small>مادة</small></article><article><span>ساعات التراكم المقدّرة</span><strong id="totalHours">0</strong><small>ساعة</small></article><article><span>وقت المذاكرة اليومي</span><strong id="dailyHoursView">4</strong><small>ساعة</small></article></section>
+<div class="layout">
+<section class="panel">
+<div class="section-head"><div><p class="eyebrow">01 / YOUR SUBJECTS</p><h2>موادك الدراسية</h2><p>أضف كل مادة وعدد الدروس التي تحتاج إلى تعويضها.</p></div><span class="step">01</span></div>
+<div class="easy-start"><strong>ابدأ في 3 خطوات بسيطة</strong><span>1. أضف المادة وعدد الدروس المتراكمة.</span><span>2. اختر صعوبة المادة وحدد متوسط وقت الدرس.</span><span>3. اضغط «حلّل التراكم» وسيضبط StudyFlow جلساتك تلقائيًا.</span></div><form id="subjectForm" class="subject-form">
+<label>اسم المادة<input id="subjectName" required maxlength="45" placeholder="مثال: الفيزياء"></label>
+<div class="form-row"><label>عدد الدروس المتراكمة<input id="lessonCount" type="number" min="1" max="100" value="3" required></label><label>صعوبة المادة<select id="difficulty"><option value="1">سهلة</option><option value="2" selected>متوسطة</option><option value="3">صعبة</option></select></label></div>
+<label>متوسط وقت الدرس (بالدقائق)<input id="lessonMinutes" type="number" min="10" max="300" value="45"></label>
+<button class="btn primary" type="submit">＋ إضافة المادة</button>
+</form>
+<div id="subjectList" class="subject-list"><div class="empty">لم تضف مواد بعد. ابدأ بإضافة أول مادة.</div></div>
+</section>
+<section class="panel settings">
+<div class="section-head"><div><p class="eyebrow">02 / YOUR TIME</p><h2>وقتك وظروفك</h2><p>الخطة تُبنى على الوقت الذي تستطيع الالتزام به.</p></div><span class="step">02</span></div>
+<label>ساعات المذاكرة يوميًا <div class="range-line"><input id="dailyHours" type="range" min="1" max="12" value="4"><strong id="hoursValue">4 ساعات</strong></div></label>
+<label>عدد أيام الخطة<select id="planDays"><option value="7">7 أيام</option><option value="10">10 أيام</option><option value="14">14 يومًا</option><option value="21">21 يومًا</option><option value="30">30 يومًا</option></select></label>
+<label>موعد أقرب امتحان (اختياري)<input id="examDate" type="date"></label>
+<label>أيام الدراسة أسبوعيًا<select id="studyDays"><option value="7">كل أيام الأسبوع</option><option value="6">6 أيام (راحة يوم)</option><option value="5">5 أيام (راحة يومين)</option></select></label>
+<div class="note"><span>✦</span><p><b>كيف نحسب الأولوية؟</b><br>حجم التراكم + صعوبة المادة + قرب الامتحان، مع توزيع الحمل حتى لا تستهلك مادة واحدة كل وقتك.</p></div>
+<button id="generate" class="btn generate">حلّل التراكم وأنشئ خطتي <span>←</span></button>
+</section>
+</div>
+<section id="results" class="results hidden">
+<div class="section-head"><div><p class="eyebrow">03 / YOUR ACTION PLAN</p><h2>تحليل التراكم وخطتك</h2><p id="planSummary">هذه خطتك المقترحة بناءً على بياناتك.</p></div><span class="step">03</span></div>
+<div id="analysisCards" class="analysis-grid"></div>
+<div class="plan-head"><h3>جدول التنفيذ</h3><div class="actions"><button id="printPlan" class="btn outline">طباعة الخطة</button><button id="resetProgress" class="btn text-btn">تصفير الإنجاز</button></div></div>
+<div id="planDaysList"></div>
+<p id="rescheduleNote" class="note" hidden></p><p class="disclaimer">الخطة تقديرية ومرنة وليست حكمًا على مستواك. إذا كان لديك امتحان قريب أو واجبات جديدة، عدّل الأولويات والوقت بما يناسبك.</p>
+</section>
+<section class="results extra-tools">
+<div class="section-head"><div><p class="eyebrow">04 / LEARNING INSIGHTS</p><h2>متابعة الفهم والأداء</h2><p>حدّد حالة كل درس حتى يعرف StudyFlow أين تحتاج إلى مساعدة.</p></div><span class="step">04</span></div>
+<div id="performanceCards" class="analysis-grid"></div>
+<div class="section-head" style="margin-top:24px"><div><h2>حالة الدروس</h2><p>غيّر الحالة كلما تقدمت في المذاكرة.</p></div></div>
+<div id="lessonTracker" class="lesson-tracker"><div class="empty">أضف موادك أولًا.</div></div>
+</section>
+<section class="results extra-tools">
+<div class="section-head"><div><p class="eyebrow">05 / PRACTICE</p><h2>اختبارات ومراجعة</h2><p>اختبر فهمك واحتفظ بسجل للاختبارات التي أنشأتها.</p></div><span class="step">05</span></div>
+<label class="tool-label">موضوع الاختبار (اختياري)<input id="quizTopic" placeholder="مثال: قوانين نيوتن أو أساسيات أمن المعلومات"></label>
+<button id="makeQuiz" class="btn generate">إنشاء اختبار قصير</button><div id="quizOutput" class="ai-output quiz-output" hidden></div><div id="quizHistory" class="history-list"></div>
+</section>
+<section class="results extra-tools">
+<div class="section-head"><div><p class="eyebrow">06 / AI STUDY COACH</p><h2>مساعد StudyFlow الذكي</h2><p>اسأله عن ترتيب الأولويات أو تحسين خطتك بناءً على بياناتك.</p></div><span class="step">06</span></div>
+<textarea id="coachQuestion" rows="3" placeholder="مثال: عندي امتحان بعد 10 أيام، كيف أوزع وقتي؟"></textarea>
+<button id="askCoach" class="btn generate">اسأل مساعد StudyFlow</button><pre id="coachOutput" class="ai-output" hidden></pre>
+</section>
+<section class="results extra-tools" id="pomodoroSection">
+<div class="section-head"><div><p class="eyebrow">06 / FOCUS TIMER</p><h2>مؤقت Pomodoro</h2><p>قسّم وقتك إلى جلسات تركيز واستراحات، وسجّل وقت مذاكرتك تلقائيًا.</p></div><span class="step">06</span></div>
+<div class="pomodoro-layout">
+<div class="pomodoro-clock"><div class="timer-mode" id="timerMode">جلسة تركيز</div><div class="timer-display" id="timerDisplay">25:00</div><div class="timer-cycle" id="timerCycle">الجلسة 1 من 4</div><div class="timer-actions"><button id="timerStart" class="btn primary">ابدأ التركيز</button><button id="timerReset" class="btn outline">إعادة ضبط</button><button id="timerSkip" class="btn text-btn">تخطي</button></div></div>
+<div class="pomodoro-settings"><h3>إعداد تلقائي ذكي</h3><p id="timerAdvice">سيحدد StudyFlow مدة التركيز والاستراحة تلقائيًا بعد إدخال المواد وصعوبة كل مادة ومتوسط وقت الدرس.</p><div class="timer-recommendation"><span>مدة التركيز</span><strong id="recommendedFocus">25 دقيقة</strong></div><div class="timer-recommendation"><span>الاستراحة القصيرة</span><strong id="recommendedShortBreak">5 دقائق</strong></div><div class="timer-recommendation"><span>الاستراحة الطويلة</span><strong id="recommendedLongBreak">15 دقيقة</strong></div><div class="timer-recommendation"><span>الاستراحة الطويلة بعد</span><strong id="recommendedEvery">4 جلسات</strong></div><small>تتغير التوصية تلقائيًا مع تغيّر بيانات المواد والتراكم ومعدل الالتزام. لا تحتاج إلى ضبط المؤقت يدويًا.</small></div>
+</div>
+</section>
+<section class="results extra-tools" id="tasksSection">
+<div class="section-head"><div><p class="eyebrow">07 / DAILY TASKS</p><h2>مهامي اليومية</h2><p>أضف المهام واربطها بالمواد وحدد موعدها، ثم تابع ما أنجزته.</p></div><span class="step">07</span></div>
+<form id="taskForm" class="task-form"><label>اسم المهمة<input id="taskTitle" maxlength="100" required placeholder="مثال: حل مسائل قوانين نيوتن"></label><div class="form-row"><label>المادة<select id="taskSubject"><option value="">بدون مادة</option></select></label><label>تاريخ الاستحقاق<input id="taskDue" type="date"></label></div><button class="btn primary" type="submit">＋ إضافة مهمة</button></form>
+<div class="task-filters"><button type="button" class="btn outline active" data-task-filter="all">الكل</button><button type="button" class="btn outline" data-task-filter="open">قيد التنفيذ</button><button type="button" class="btn outline" data-task-filter="done">مكتملة</button></div>
+<div id="taskList" class="task-list"><div class="empty">لا توجد مهام بعد. أضف أول مهمة.</div></div>
+</section>
+<section class="results extra-tools" id="studyStatsSection">
+<div class="section-head"><div><p class="eyebrow">08 / PERFORMANCE</p><h2>إحصائيات الإنتاجية</h2><p>تابع وقت التركيز وإنجاز المهام والجلسات المكتملة.</p></div><span class="step">08</span></div>
+<div id="productivityCards" class="analysis-grid"></div>
+</section>
+<footer><span>StudyFlow</span><span class="team-credit">Developed by IT Team – KOVA_KOSEN</span><span>خطوة صغيرة كل يوم تصنع فرقًا كبيرًا.</span></footer>
+</main>
+<script src="/app-v2.js"></script>
+</body></html>

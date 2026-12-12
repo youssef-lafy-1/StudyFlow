@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>تسجيل الدخول | StudyFlow</title><link rel="stylesheet" href="/theme.css"><style>
+body{min-height:100vh;display:grid;place-items:center;padding:20px}.login{width:min(100%,430px);padding:30px;background:#142136;border:1px solid #26364c;border-radius:22px;box-shadow:0 24px 70px #0005}.login h1{margin:0 0 6px;font-size:27px}.login p{color:#9aabc0;font-size:12px;line-height:2}.login input{margin:8px 0}.login button{width:100%;margin-top:10px}.msg{min-height:28px}.brandline{color:#65e0bd;font-weight:800;direction:ltr;text-align:left;margin-bottom:24px}.secondary{background:transparent;color:#9aabc0;border:1px solid #31435a}
+</style></head><body><main class="login"><div class="brandline">✦ StudyFlow</div><h1 id="heading">أهلاً بك في StudyFlow</h1><p id="sub">سجّل الدخول أو أنشئ حسابًا جديدًا. سنرسل رمز تحقق إلى بريدك الإلكتروني، بدون كلمة مرور.</p><form id="form"><input id="email" type="email" autocomplete="username webauthn" placeholder="البريد الإلكتروني" required><input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="رمز التحقق المكوّن من 6 أرقام" hidden><button id="submit" class="btn generate">إرسال رمز التحقق</button><button id="back" type="button" class="btn secondary" hidden>تغيير البريد الإلكتروني</button></form><button id="passkey" class="btn secondary" hidden>تسجيل الدخول بمفتاح المرور</button><p id="msg" class="msg" role="status" aria-live="polite"></p></main>
+<script>
+(()=>{const A=window.hatchable&&window.hatchable.auth,form=document.getElementById('form'),email=document.getElementById('email'),code=document.getElementById('code'),submit=document.getElementById('submit'),back=document.getElementById('back'),msg=document.getElementById('msg'),passkey=document.getElementById('passkey');let step='email',hasPasskey=false;
+const next=()=>{const n=new URLSearchParams(location.search).get('next')||'/';return n.startsWith('/')&&!n.startsWith('//')&&!n.includes('\\')?n:'/';};
+const say=(t,bad=false)=>{msg.textContent=t;msg.style.color=bad?'#ff9d9d':'#65e0bd';};
+if(!A){say('خدمة تسجيل الدخول غير متاحة الآن. حدّث الصفحة.',true);submit.disabled=true;return;}
+A.getSession().then(s=>{if(s&&s.user)location.replace(next());}).catch(()=>{});
+form.addEventListener('submit',async e=>{e.preventDefault();submit.disabled=true;try{if(step==='email'){const r=await A.startLogin({email:email.value.trim()});hasPasskey=!!r.has_passkey;if(hasPasskey&&A.supportsPasskeys()){try{await A.signInWithPasskey({email:email.value.trim()});location.replace(next());return;}catch(_){}}
+step='code';code.hidden=false;back.hidden=false;email.readOnly=true;submit.textContent='تأكيد الرمز';say('أرسلنا رمزًا إلى بريدك الإلكتروني.');code.focus();if(hasPasskey){passkey.hidden=false;}}
+else{await A.verifyCode({email:email.value.trim(),code:code.value.trim()});location.replace(next());}}
+catch(err){say(err&&err.message?err.message:'حدث خطأ. حاول مرة أخرى.',true);}finally{submit.disabled=false;}});
+back.addEventListener('click',()=>{step='email';code.hidden=true;back.hidden=true;passkey.hidden=true;email.readOnly=false;submit.textContent='إرسال رمز التحقق';say('');});
+passkey.addEventListener('click',async()=>{try{await A.signInWithPasskey({email:email.value.trim()});location.replace(next());}catch(err){say(err.message||'تعذر استخدام مفتاح المرور.',true);}});
+})();
+</script></body></html>
